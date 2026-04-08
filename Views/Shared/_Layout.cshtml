@@ -1,0 +1,81 @@
+﻿@{
+    var requestedTheme = (ViewData["Theme"]?.ToString() ?? Context?.Request?.Query["theme"].ToString() ?? "fiesta").ToLowerInvariant();
+    var isProfessionalTheme = requestedTheme == "profesional";
+    var themeHref = isProfessionalTheme ? Url.Content("~/css/site-madera.css") : Url.Content("~/css/site.css");
+    var themeClass = isProfessionalTheme ? "theme-profesional" : "theme-fiesta";
+    var themeLabel = isProfessionalTheme ? "Modo Profesional" : "Modo Fiesta";
+}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Aldea Amigos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link id="themeStylesheet" rel="stylesheet" href="@themeHref" asp-append-version="true" />
+    <link rel="stylesheet" href="~/aldea_amigos.styles.css" asp-append-version="true" />
+</head>
+<body class="@themeClass">
+    <div class="theme-indicator">@themeLabel</div>
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-light border-bottom main-navbar">
+            <div class="container">
+                <a class="navbar-brand fw-bold" asp-area="" asp-controller="Home" asp-action="Index">
+                    <img class="brand-logo" src="~/assets/brand/logo/web/logo-web-nav.jpg" alt="Aldea Magica" />
+                    <span class="brand-wordmark">Aldea Amigos</span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="navbar-collapse collapse d-lg-inline-flex justify-content-between">
+                    <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+                        <li class="nav-item">
+                            <a class="nav-link" href="#marca">Marca</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#eventos">Eventos</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#reservas">Reservas</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#contacto">Contacto</a>
+                        </li>
+                        <li class="nav-item mt-2 mt-lg-0">
+                            <div class="theme-switch" role="group" aria-label="Seleccion de tema visual">
+                                <a class="theme-btn @(isProfessionalTheme ? "" : "is-active")" asp-controller="Home" asp-action="Fiesta">Fiesta</a>
+                                <a class="theme-btn @(isProfessionalTheme ? "is-active" : "")" asp-controller="Home" asp-action="Profesional">Profesional</a>
+                            </div>
+                        </li>
+                        <li class="nav-item mt-2 mt-lg-0">
+                            <a class="btn btn-brand" href="#reservas">Reserva ahora</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <div>
+        <main role="main">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer id="contacto" class="footer text-muted border-top">
+        <div class="container">
+            <div class="d-flex flex-column flex-md-row justify-content-between py-3">
+                <span>&copy; 2026 Aldea Amigos</span>
+                <span>Eventos con magia para toda la familia</span>
+            </div>
+        </div>
+    </footer>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

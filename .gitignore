@@ -1,0 +1,23 @@
+# Build outputs
+bin/
+obj/
+out/
+out-render-check/
+buildcheck/
+buildcheck2/
+
+# User-specific files
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# VS Code
+.vscode/*.code-workspace
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db

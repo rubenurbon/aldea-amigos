@@ -1,0 +1,141 @@
+﻿@{
+    ViewData["Title"] = "Inicio";
+}
+
+<section class="hero-section">
+    <div class="container py-5">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-6">
+                <p class="eyebrow mb-2">Aldea Magica</p>
+                <h1 class="display-4 fw-bold">Un universo de fiestas donde todo esta pensado para sorprender</h1>
+                <p class="lead mt-3">Cumpleanos tematicos, espectaculos y experiencias en un espacio cuidado para peques, familias y momentos memorables.</p>
+                <div class="d-flex flex-wrap gap-2 mt-4">
+                    <a href="#reservas" class="btn btn-brand btn-lg">Reservar fecha</a>
+                    <a href="#eventos" class="btn btn-outline-light btn-lg">Explorar planes</a>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="hero-logo-wrap">
+                    <img class="hero-logo" src="~/assets/brand/logo/web/logo-web-hero.jpg" alt="Logo Aldea Magica extraido del PDF" />
+                </div>
+                <div class="hero-badges mt-3">
+                    <span>Animacion</span>
+                    <span>Talleres</span>
+                    <span>Cumples</span>
+                    <span>Eventos Familiares</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="marca" class="py-5 brand-section">
+    <div class="container">
+        <div class="section-head mb-4">
+            <h2 class="fw-bold">Direccion de marca</h2>
+            <p class="mb-0">El logo se extrajo del PDF de referencia y ahora dirige el lenguaje visual de toda la home.</p>
+        </div>
+        <div class="row g-4 align-items-stretch">
+            <div class="col-lg-5">
+                <article class="brand-card p-4 h-100">
+                    <h3 class="h5">Logo principal</h3>
+                    <p class="mb-3">Version exportada en alta resolucion para uso web, cabecera y piezas promocionales.</p>
+                    <div class="brand-logo-box">
+                        <img class="brand-logo-main" src="~/assets/brand/logo/web/logo-web-hero.jpg" alt="Logo principal Aldea Magica" />
+                    </div>
+                </article>
+            </div>
+            <div class="col-lg-7">
+                <article class="brand-card p-4 h-100">
+                    <h3 class="h5">Paleta viva para eventos</h3>
+                    <p>La propuesta mantiene la base del logo y la vuelve mas infantil: cielo turquesa, verde pradera, dorado de fiesta y acentos rosa para un look mas ludico.</p>
+                    <div class="color-strip mt-3">
+                        <span style="--swatch:#68d2ff">#68D2FF</span>
+                        <span style="--swatch:#3f9f4f">#3F9F4F</span>
+                        <span style="--swatch:#7d4a2f">#7D4A2F</span>
+                        <span style="--swatch:#f8be45">#F8BE45</span>
+                        <span style="--swatch:#ea5eb0">#EA5EB0</span>
+                    </div>
+                    <div class="mt-4 brand-note">
+                        Esta base deja la web lista para evolucionar a catalogo de eventos y reservas online sin perder personalidad de marca.
+                    </div>
+                </article>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="eventos" class="py-5">
+    <div class="container">
+        <div class="section-head mb-4">
+            <h2 class="fw-bold">Proximos eventos</h2>
+            <p class="mb-0">Una parrilla visual pensada para empujar conversion a reserva en menos clics.</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-4">
+                <article class="event-card h-100">
+                    <h3 class="h5">Fiesta de Primavera</h3>
+                    <p class="event-meta">Sabado 20 Abril - 17:00</p>
+                    <p>Juegos guiados, pintacaras y mini disco con animadores.</p>
+                    <button class="btn btn-sm btn-outline-dark" type="button">Mas info</button>
+                </article>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <article class="event-card h-100">
+                    <h3 class="h5">Taller de Magia</h3>
+                    <p class="event-meta">Domingo 28 Abril - 11:30</p>
+                    <p>Trucos sencillos para nin@s y show final para familias.</p>
+                    <button class="btn btn-sm btn-outline-dark" type="button">Mas info</button>
+                </article>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <article class="event-card h-100">
+                    <h3 class="h5">Cumples Tematicos</h3>
+                    <p class="event-meta">Todos los fines de semana</p>
+                    <p>Personalizamos decoracion, dinamicas y menu segun la edad.</p>
+                    <button class="btn btn-sm btn-outline-dark" type="button">Mas info</button>
+                </article>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="reservas" class="py-5 bg-light">
+    <div class="container">
+        <div class="row g-4 align-items-start">
+            <div class="col-lg-5">
+                <h2 class="fw-bold">Reserva tu plaza</h2>
+                <p>Formulario base para la siguiente fase. Lo conectaremos a SQL/Azure para guardar reservas reales.</p>
+            </div>
+            <div class="col-lg-7">
+                <form class="reservation-form p-4" method="post" action="#">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label" for="nombre">Nombre</label>
+                            <input class="form-control" id="nombre" name="nombre" type="text" placeholder="Tu nombre" />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label" for="email">Email</label>
+                            <input class="form-control" id="email" name="email" type="email" placeholder="tu@email.com" />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label" for="fecha">Fecha preferida</label>
+                            <input class="form-control" id="fecha" name="fecha" type="date" />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label" for="personas">Numero de asistentes</label>
+                            <input class="form-control" id="personas" name="personas" type="number" min="1" max="60" value="10" />
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label" for="mensaje">Mensaje</label>
+                            <textarea class="form-control" id="mensaje" name="mensaje" rows="3" placeholder="Cuéntanos qué evento te interesa"></textarea>
+                        </div>
+                        <div class="col-12">
+                            <button class="btn btn-brand" type="submit">Enviar solicitud</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
