@@ -15,6 +15,9 @@ buildcheck2/
 # VS Code
 .vscode/*.code-workspace
 
+# Visual Studio
+.vs/
+
 # Logs
 *.log
 
