@@ -1,11 +1,9 @@
 services:
   - type: web
     name: aldea-amigos-demo
-    runtime: dotnet
+    runtime: docker
     plan: free
     region: frankfurt
-    buildCommand: 'dotnet publish "aldea amigos.csproj" -c Release -o out'
-    startCommand: 'dotnet "out/aldea amigos.dll" --urls http://0.0.0.0:$PORT'
     autoDeploy: true
     envVars:
       - key: ASPNETCORE_ENVIRONMENT

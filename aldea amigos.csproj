@@ -5,6 +5,7 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <RootNamespace>aldea_amigos</RootNamespace>
+    <AssemblyName>aldea_amigos</AssemblyName>
   </PropertyGroup>
 
 </Project>
